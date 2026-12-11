@@ -641,3 +641,25 @@ summary:focus-visible {
     padding: 8px;
   }
 }
+
+#audience-preference .audience-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-block: 12px;
+}
+#audience-preference button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+#audience-preference button:focus-visible {
+  outline: 3px solid #7a94cf;
+  outline-offset: 3px;
+}

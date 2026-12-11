@@ -57,14 +57,19 @@ test("only the audited source-locked publisher reaches OIDC, never the runner np
     "The OIDC job checks out publisher tooling only",
   );
   assert.equal(publish.match(/actions\/checkout@/g)?.length, 1);
+  assert.match(publish, /source-publisher\.mjs compatibility/);
+  assert.ok(
+    publish.indexOf("source-publisher.mjs compatibility") <
+      publish.indexOf('publisher-cli.cjs" publish'),
+  );
   assert.match(publish, /path: publisher\n/);
   assert.ok(
-    publish.indexOf("source-publisher.mjs audit") < publish.indexOf('npm-cli.js" publish'),
+    publish.indexOf("source-publisher.mjs audit") < publish.indexOf('publisher-cli.cjs" publish'),
     "audit before publish",
   );
   assert.match(
     publish,
-    /node "\$RUNNER_TEMP\/vm-publisher\/source\/bin\/npm-cli\.js" publish "\.\/\$ARCHIVE" --ignore-scripts --provenance --access public --tag beta/,
+    /node "\$RUNNER_TEMP\/vm-publisher\/publisher-cli\.cjs" publish "\.\/\$ARCHIVE" --ignore-scripts --provenance --access public --tag beta/,
   );
   assert.doesNotMatch(publish, /^\s*npm (?:publish|ci|install)\b|node scripts\//m);
   assert.doesNotMatch(ci, /NODE_AUTH_TOKEN|NPM_TOKEN|--tag latest/);

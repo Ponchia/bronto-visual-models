@@ -1,0 +1,21 @@
+{
+  "enabled": false,
+  "site": "bronto-visual-models",
+  "origins": ["https://ponchia.github.io"],
+  "paths": ["/bronto-visual-models/"],
+  "referrers": [
+    "bing.com",
+    "www.bing.com",
+    "www.google.com",
+    "www.google.ch",
+    "www.google.it",
+    "www.google.es",
+    "chatgpt.com",
+    "claude.ai",
+    "perplexity.ai",
+    "www.perplexity.ai",
+    "duckduckgo.com",
+    "github.com",
+    "zeno.observer"
+  ]
+}

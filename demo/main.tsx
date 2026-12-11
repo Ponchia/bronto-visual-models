@@ -13,6 +13,10 @@ import {
 import { VisualModelView, useVisualModel } from "@ponchia/visual-models/react";
 import "@ponchia/visual-models/styles.css";
 import "./style.css";
+import { createAudienceMeasurement, AUDIENCE_LABELS } from "./audience-client.js";
+import audienceConfig from "./audience-config.json";
+
+const audience = createAudienceMeasurement(audienceConfig);
 
 const architecture = {
   id: "architecture",
@@ -110,6 +114,11 @@ const throughput = {
   content: chartExample("services"),
 };
 function App() {
+  const audienceControl = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (audienceControl.current) audience.attachControl(audienceControl.current, AUDIENCE_LABELS);
+    audience.pageview(window.location.pathname);
+  }, []);
   const [store] = useState(() => new MemoryModelStore());
   const sequence = useRef(0);
   const model = useVisualModel(store, "architecture");
@@ -838,8 +847,14 @@ function App() {
         </article>
       </section>
       <footer>
-        <span>Bronto Visual Models · MIT · Zeno Trevisan</span>
-        <a href="https://github.com/Ponchia/bronto-visual-models/issues">Feedback & issues ↗</a>
+        <span>
+          Bronto Visual Models · MIT · Zeno Trevisan{" "}
+          <span id="audience-preference" ref={audienceControl} />
+        </span>
+        <span>
+          <a href="./privacy/">Privacy</a> ·{" "}
+          <a href="https://github.com/Ponchia/bronto-visual-models/issues">Feedback & issues ↗</a>
+        </span>
       </footer>
     </main>
   );

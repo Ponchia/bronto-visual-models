@@ -1,0 +1,40 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #263326;
+  background: #f5f6f1;
+}
+body {
+  margin: 0;
+  line-height: 1.7;
+}
+main,
+footer {
+  max-width: 760px;
+  margin: auto;
+  padding: 32px 24px;
+}
+h1 {
+  font-size: 2.8rem;
+  line-height: 1.2;
+  margin-top: 40px;
+}
+h2 {
+  margin-top: 32px;
+  font-size: 1.3rem;
+}
+a {
+  color: #354b2b;
+  text-underline-offset: 3px;
+}
+a:focus-visible {
+  outline: 3px solid #7a94cf;
+  outline-offset: 3px;
+}
+.updated,
+footer {
+  color: #596650;
+  font-size: 0.9rem;
+}
+footer {
+  border-top: 1px solid #d9dfd1;
+}

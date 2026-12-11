@@ -21,5 +21,13 @@
     "formatter": {
       "quoteStyle": "double"
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["demo/audience-client.js"],
+      "formatter": {
+        "enabled": false
+      }
+    }
+  ]
 }

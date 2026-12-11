@@ -23,7 +23,15 @@ test("GitHub Pages demo has one canonical, social sharing identity, and matching
   assert.match(sitemap, /<urlset\b/);
   assert.deepEqual(
     [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]),
-    [canonical],
+    [canonical, canonical + "privacy/"],
+  );
+  const privacy = readFileSync(
+    new URL("../../demo/public/privacy/index.html", import.meta.url),
+    "utf8",
+  );
+  assert.deepEqual(
+    [...privacy.matchAll(/rel="canonical" href="([^\"]+)"/g)].map((m) => m[1]),
+    [canonical + "privacy/"],
   );
 });
 

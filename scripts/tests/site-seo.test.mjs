@@ -62,3 +62,17 @@ test("the initial privacy HTML matches the same activation flag as the collector
   assert.match(active, /script type="module" src="\.\/privacy\.ts"/);
   assert.throws(() => privacyNotice("<main>unqualified template</main>", true));
 });
+
+test("initial HTML contains the visible product overview before JavaScript runs", () => {
+  const body = html.match(/<body>([\s\S]*?)<\/body>/)?.[1];
+  assert.ok(body);
+  assert.match(body, /<div id="root">\s*<main>/);
+  assert.match(
+    body,
+    /<h1>[\s\S]*?Visual tools with depth\.[\s\S]*?Built for their subject\.[\s\S]*?<\/h1>/,
+  );
+  assert.match(body, /Explore architecture, work with timelines and inspect data/);
+  assert.match(body, /Typed models and guarded operations/);
+  assert.match(body, /href="https:\/\/github\.com\/Ponchia\/bronto-visual-models#readme"/);
+  assert.match(body, /href="\.\/privacy\/"/);
+});

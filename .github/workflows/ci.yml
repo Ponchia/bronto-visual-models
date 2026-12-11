@@ -251,6 +251,7 @@ jobs:
           set -euo pipefail
           node scripts/source-publisher.mjs prepare "$RUNNER_TEMP/vm-publisher"
           node scripts/source-publisher.mjs audit "$RUNNER_TEMP/vm-publisher" "$RUNNER_TEMP/publisher-audit.json"
+          node scripts/source-publisher.mjs compatibility "$RUNNER_TEMP/vm-publisher" "$RUNNER_TEMP/publisher-audit.tap"
 
   npm-publish:
     name: Publish the released archive to npm
@@ -296,7 +297,8 @@ jobs:
           set -euo pipefail
           node publisher/scripts/source-publisher.mjs prepare "$RUNNER_TEMP/vm-publisher"
           node publisher/scripts/source-publisher.mjs audit "$RUNNER_TEMP/vm-publisher" "$RUNNER_TEMP/publisher-audit.json"
-          version="$(node "$RUNNER_TEMP/vm-publisher/source/bin/npm-cli.js" --version)"
+          node publisher/scripts/source-publisher.mjs compatibility "$RUNNER_TEMP/vm-publisher" "$RUNNER_TEMP/publisher-audit.tap"
+          version="$(node "$RUNNER_TEMP/vm-publisher/publisher-cli.cjs" --version)"
           echo "Source-locked npm $version"
           node -e 'const v=process.argv[1].split(".").map(Number);if(v[0]<11||(v[0]===11&&(v[1]<5||(v[1]===5&&v[2]<1))))process.exit(1)' "$version"
       - name: Download the archive the GitHub release verified
@@ -352,7 +354,7 @@ jobs:
           # No package source, dependencies or lifecycle scripts in the OIDC job.
           # npm matches the top-level workflow, so these jobs live in ci.yml:
           # trusted publisher Ponchia/bronto-visual-models, ci.yml, npm-publish.
-          node "$RUNNER_TEMP/vm-publisher/source/bin/npm-cli.js" publish "./$ARCHIVE" --ignore-scripts --provenance --access public --tag beta --registry https://registry.npmjs.org
+          node "$RUNNER_TEMP/vm-publisher/publisher-cli.cjs" publish "./$ARCHIVE" --ignore-scripts --provenance --access public --tag beta --registry https://registry.npmjs.org
           echo 'npm accepted publication. The read-only registry job must still pass; never publish again to recover it.' >> "$GITHUB_STEP_SUMMARY"
 
   # No publishing authority here. Rerun this job alone after propagation errors.
@@ -448,6 +450,7 @@ jobs:
           set -euo pipefail
           node publisher/scripts/source-publisher.mjs prepare "$RUNNER_TEMP/vm-publisher"
           node publisher/scripts/source-publisher.mjs audit "$RUNNER_TEMP/vm-publisher" "$RUNNER_TEMP/publisher-audit.json"
+          node publisher/scripts/source-publisher.mjs compatibility "$RUNNER_TEMP/vm-publisher" "$RUNNER_TEMP/publisher-audit.tap"
       - name: Apply the dist-tag policy (npm OIDC)
         shell: bash
         env:

@@ -6,8 +6,9 @@
   "overrides": {
     "undici": "6.29.1",
     "ip-address": "10.7.4",
-    "glob": "14.0.2",
-    "minimatch": "11.0.1"
+    "glob": "14.0.9",
+    "minimatch": "11.0.12",
+    "tar": "8.1.7"
   },
   "files": {
     "LICENSE": "7610d223851f421d315df5e77974f1c68a04b97e02060e5bbbcf13d95e3ca257",
@@ -168,13 +169,27 @@
   "reviewedDirectReplacements": {
     "glob": {
       "sourceRange": "^13.0.6",
-      "version": "14.0.2",
+      "version": "14.0.9",
       "advisory": "GHSA-3g3m-2fjr-6pw4"
     },
     "minimatch": {
       "sourceRange": "^10.2.5",
-      "version": "11.0.1",
+      "version": "11.0.12",
       "advisory": "GHSA-g3hv-75wg-m249"
+    },
+    "tar": {
+      "sourceRange": "^7.5.22",
+      "version": "8.1.7",
+      "advisory": "GHSA-mhqm-9wj8-w7r4"
+    }
+  },
+  "compatibility": {
+    "purpose": "npm-11.21.1-publisher-tar-8",
+    "commands": ["--version", "pack", "publish"],
+    "files": {
+      "archive-compat.cjs": "3918f6ea7b36ab963db523c774a0c0979ab1e8a17b639959b049f7462a4b0853",
+      "archive-compat.test.cjs": "4695ef948317517da0d9857238a706c9cd8bbc46ae8713b4fa5751bb52f280b2",
+      "publisher-cli.cjs": "10367933866a481537e4113e44de60c4618e53e52a89bfcc3b36f1caf8576174"
     }
   }
 }

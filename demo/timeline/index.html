@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>An editable project timeline with lanes and milestones | Bronto Visual Models</title>
+    <meta name="description" content="Build a TypeScript timeline with two work lanes. Compare a review, a three-day integration task and a release milestone, then drag an event in the demo." />
+    <link rel="canonical" href="https://ponchia.github.io/bronto-visual-models/timeline/" />
+    <meta property="og:url" content="https://ponchia.github.io/bronto-visual-models/timeline/" />
+    <meta property="og:title" content="An editable project timeline with lanes and milestones" />
+    <meta property="og:description" content="Build a TypeScript timeline with two work lanes. Compare a review, a three-day integration task and a release milestone, then drag an event in the demo." />
+    <meta property="og:type" content="article" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../example.css" />
+  </head>
+  <body>
+    <main class="example">
+      <header class="site-header">
+        <a class="wordmark" href="../"><span class="brand-mark" aria-hidden="true">b.</span>bronto<span class="brand-detail">visual models</span></a>
+      </header>
+      <p class="eyebrow">Worked example · Timeline</p>
+      <h1>An editable project timeline with lanes and milestones</h1>
+      <p>Build a TypeScript timeline with two work lanes. Compare a review, a three-day integration task and a release milestone, then drag an event in the demo.</p>
+      <a class="try" href="../#timeline">Open the interactive timeline demo →</a>
+      <figure>
+        <svg viewBox="0 0 504 188" role="img" aria-label="14–19 October 2026 · The review ends when integration starts. The diamond marks the beta release.">
+          <g fill="#f3f5ef">
+            <rect x="8" y="52" width="488" height="48" rx="7"/><rect x="8" y="110" width="488" height="48" rx="7"/>
+          </g>
+          <g stroke="#d7ddce" stroke-dasharray="3 4">
+            <path d="M112 40V166 M182 40V166 M252 40V166 M322 40V166 M392 40V166 M462 40V166"/>
+          </g>
+          <g text-anchor="middle">
+            <text x="112" y="28">14</text><text x="182" y="28">15</text><text x="252" y="28">16</text>
+            <text x="322" y="28">17</text><text x="392" y="28">18</text><text x="462" y="28">19</text>
+            <rect x="103" y="60" width="79" height="32" fill="#d5e5c7" rx="6"/>
+            <rect x="182" y="118" width="210" height="32" fill="#354b2b" rx="6"/>
+            <text x="142" y="82">Review</text><text x="287" y="140" fill="white">Service integration</text>
+            <path d="M462 119l15 15-15 15-15-15Z" fill="#965128"/>
+          </g>
+          <text x="16" y="82">Design</text><text x="16" y="140">Build</text>
+        </svg>
+        <figcaption>14–19 October 2026 · The review ends when integration starts. The diamond marks the beta release.</figcaption>
+      </figure>
+      <h2>Read the handoff</h2>
+      <p>The Design lane holds a contract review. It ends at noon UTC on 15 October. Service integration starts at that instant in the Build lane and ends three days later. The beta release is a single point on 19 October, one day after integration finishes.</p>
+      <h2>Choose an interval or a point</h2>
+      <p>Each event references a lane by ID. An interval needs both a start and an end. The release milestone has only a start. The demo uses UTC timestamps in milliseconds. In JavaScript, the month index for October is 9.</p>
+      <pre><code>{
+  id: "implement",
+  label: "Service integration",
+  lane: "build",
+  start: Date.UTC(2026, 9, 15, 12),
+  end: Date.UTC(2026, 9, 18, 12),
+  entityId: "api"
+}</code></pre>
+      <h2>Move the release</h2>
+      <p>In the delivery timeline, drag the beta release to the right and compare the gap after integration. The milestone keeps its own ID while its date changes. The example runs in memory, so reloading restores the original schedule.</p>
+      <nav class="example-links" aria-label="Further reading">
+        <a href="https://github.com/Ponchia/bronto-visual-models/blob/main/demo/main.tsx">View the TypeScript source ↗</a>
+        <a href="../architecture/">Architecture diagram example →</a>
+      </nav>
+      <footer><a href="../">Bronto Visual Models</a><a href="../privacy/">Privacy</a></footer>
+    </main>
+  </body>
+</html>

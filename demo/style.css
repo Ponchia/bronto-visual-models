@@ -119,6 +119,15 @@ h1 em {
   color: #66705e;
   margin: 23px 0 0;
 }
+.example-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 20px;
+  font-size: 15px;
+  color: #415b35;
+  font-weight: 600;
+}
 .hero-note {
   min-width: 260px;
   border-left: 1px solid #cdd5c4;

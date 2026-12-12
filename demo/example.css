@@ -1,0 +1,54 @@
+.example {
+  max-width: 800px;
+  line-height: 1.65;
+  font-size: 17px;
+  padding-inline: clamp(18px, 5vw, 52px);
+}
+.example .eyebrow {
+  margin-top: 40px;
+}
+.example h1 {
+  font-size: clamp(35px, 5vw, 54px);
+  letter-spacing: -0.04em;
+}
+.example h2 {
+  margin: 34px 0 8px;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+.example .try {
+  display: inline-block;
+  background: #354b2b;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 9px;
+  font-size: 15px;
+}
+.example figure {
+  margin: 32px 0;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid #d9dfd1;
+  padding: clamp(10px, 3vw, 30px);
+}
+.example svg {
+  display: block;
+  width: 100%;
+  font-size: 17px;
+  fill: #263326;
+}
+.example figcaption {
+  font-size: 14px;
+  color: #53614c;
+}
+.example pre {
+  padding: 20px;
+  background: #24311f;
+  color: #ecf4e3;
+  font-size: clamp(12px, 2.7vw, 15px);
+  overflow-x: auto;
+  border-radius: 12px;
+}
+.example .example-links {
+  margin: 40px 0;
+}

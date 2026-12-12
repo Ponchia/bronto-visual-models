@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>An editable architecture diagram for an order service | Bronto Visual Models</title>
+    <meta name="description" content="Model a client, an Orders API, Postgres and an event queue in TypeScript. Compare three views of the same connections and preview a layout change." />
+    <link rel="canonical" href="https://ponchia.github.io/bronto-visual-models/architecture/" />
+    <meta property="og:url" content="https://ponchia.github.io/bronto-visual-models/architecture/" />
+    <meta property="og:title" content="An editable architecture diagram for an order service" />
+    <meta property="og:description" content="Model a client, an Orders API, Postgres and an event queue in TypeScript. Compare three views of the same connections and preview a layout change." />
+    <meta property="og:type" content="article" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../example.css" />
+  </head>
+  <body>
+    <main class="example">
+      <header class="site-header">
+        <a class="wordmark" href="../"><span class="brand-mark" aria-hidden="true">b.</span>bronto<span class="brand-detail">visual models</span></a>
+      </header>
+      <p class="eyebrow">Worked example · Architecture</p>
+      <h1>An editable architecture diagram for an order service</h1>
+      <p>Model a client, an Orders API, Postgres and an event queue in TypeScript. Compare three views of the same connections and preview a layout change.</p>
+      <a class="try" href="../#architecture">Open the interactive architecture demo →</a>
+      <figure>
+        <svg viewBox="0 0 504 188" role="img" aria-label="Three directed connections put the Orders API between the client and two destinations.">
+          <defs>
+            <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#59744e"/></marker>
+          </defs>
+          <g fill="#e1eadb" stroke="#b0c2a4">
+            <rect x="12" y="71" width="100" height="46" rx="8"/>
+            <rect x="169" y="71" width="124" height="46" rx="8" fill="#354b2b"/>
+            <rect x="350" y="20" width="142" height="46" rx="8"/>
+            <rect x="350" y="122" width="142" height="46" rx="8"/>
+          </g>
+          <g fill="none" stroke="#59744e" stroke-width="2" marker-end="url(#tip)">
+            <path d="M112 94H168"/><path d="M293 94H320V43H349"/><path d="M293 94H320V145H349"/>
+          </g>
+          <g text-anchor="middle">
+            <text x="62" y="100">Client</text><text x="231" y="100" fill="white">Orders API</text>
+            <text x="421" y="49">Postgres</text><text x="421" y="151">Event queue</text>
+          </g>
+        </svg>
+        <figcaption>Three directed connections put the Orders API between the client and two destinations.</figcaption>
+      </figure>
+      <h2>Trace one request</h2>
+      <p>The client calls the Orders API. The API persists the order in Postgres and publishes an event to the queue. The client has no direct connection to either destination. Switch from Diagram to Matrix in the demo to check that distinction.</p>
+      <h2>Connect nodes by ID</h2>
+      <p>The diagram uses four nodes and three edges. Each node has a label and a position. The edge below identifies its endpoints by ID, so moving the Postgres box leaves the database connection intact.</p>
+      <pre><code>{
+  id: "persist",
+  source: "api",
+  target: "database",
+  label: "persists"
+}</code></pre>
+      <h2>Preview a different layout</h2>
+      <p>Under “Arrange the diagram”, choose “Top to bottom” and select “Preview layout”. Compare the proposed positions with the saved revision. Apply the preview, then switch to Network or Matrix. All three views show the same relationships. Reloading the demo resets the in-memory example.</p>
+      <nav class="example-links" aria-label="Further reading">
+        <a href="https://github.com/Ponchia/bronto-visual-models/blob/main/demo/main.tsx">View the TypeScript source ↗</a>
+        <a href="../timeline/">Delivery timeline example →</a>
+      </nav>
+      <footer><a href="../">Bronto Visual Models</a><a href="../privacy/">Privacy</a></footer>
+    </main>
+  </body>
+</html>

@@ -10,6 +10,8 @@ const audienceConfig = JSON.parse(readFileSync(resolve(root, "audience-config.js
 export default defineConfig({
   input: {
     main: resolve(root, "index.html"),
+    architecture: resolve(root, "architecture/index.html"),
+    timeline: resolve(root, "timeline/index.html"),
     privacy: privacyEntry,
   },
   plugins: [

@@ -119,6 +119,12 @@ function App() {
     if (audienceControl.current) audience.attachControl(audienceControl.current, AUDIENCE_LABELS);
     audience.pageview(window.location.pathname);
   }, []);
+  useEffect(() => {
+    const section = window.location.hash.slice(1);
+    if (section === "architecture" || section === "timeline") {
+      document.getElementById(section)?.scrollIntoView();
+    }
+  }, []);
   const [store] = useState(() => new MemoryModelStore());
   const sequence = useRef(0);
   const model = useVisualModel(store, "architecture");
@@ -360,6 +366,10 @@ function App() {
             Explore architecture, work with timelines and inspect data through purpose-built views.
             People and agents edit the same identified content, with guarded changes and history.
           </p>
+          <nav className="example-links" aria-label="Worked examples">
+            <a href="./architecture/">Architecture diagram →</a>
+            <a href="./timeline/">Delivery timeline →</a>
+          </nav>
         </div>
         <aside className="hero-note">
           <code>@ponchia/visual-models</code>
@@ -381,7 +391,7 @@ function App() {
       </div>
       <section className="workspace">
         <div className="model-column">
-          <div className="primary-panel">
+          <div className="primary-panel" id="architecture">
             <div className="panel-header">
               <div>
                 <span className="small-label">Architecture</span>
@@ -426,7 +436,7 @@ function App() {
               </span>
             </div>
           </div>
-          <div className="timeline-panel">
+          <div className="timeline-panel" id="timeline">
             <div className="panel-header">
               <div>
                 <span className="small-label">A different model family</span>

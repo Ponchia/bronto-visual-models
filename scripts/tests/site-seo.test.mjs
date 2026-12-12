@@ -24,13 +24,30 @@ test("GitHub Pages demo has one canonical, social sharing identity, and matching
   assert.match(sitemap, /<urlset\b/);
   assert.deepEqual(
     [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]),
-    [canonical, canonical + "privacy/"],
+    [canonical, canonical + "architecture/", canonical + "timeline/", canonical + "privacy/"],
   );
   const privacy = readFileSync(new URL("../../demo/privacy/index.html", import.meta.url), "utf8");
   assert.deepEqual(
     [...privacy.matchAll(/rel="canonical" href="([^\"]+)"/g)].map((m) => m[1]),
     [canonical + "privacy/"],
   );
+});
+
+test("worked examples have independent URLs and lead back to the corresponding editor", () => {
+  const app = readFileSync(new URL("../../demo/main.tsx", import.meta.url), "utf8");
+  for (const slug of ["architecture", "timeline"]) {
+    const page = readFileSync(new URL(`../../demo/${slug}/index.html`, import.meta.url), "utf8");
+    for (const home of [html, app]) assert.ok(home.includes(`href="./${slug}/"`));
+    assert.deepEqual(
+      [...page.matchAll(/rel="canonical" href="([^"]+)"/g)].map((m) => m[1]),
+      [canonical + slug + "/"],
+    );
+    assert.match(page, /<h1>[^<]+<\/h1>/);
+    assert.match(page, /<meta name="description" content="[^"]+"/);
+    assert.ok(page.includes(`href="../#${slug}"`));
+    assert.ok(app.includes(`id="${slug}"`));
+    assert.doesNotMatch(page, /<script\b/);
+  }
 });
 
 test("structured data identifies open source, not a host-only integration claim", () => {

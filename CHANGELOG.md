@@ -1,9 +1,10 @@
 # Changelog
 
-## 0.1.0-beta.9
+## 0.1.0-beta.9 (unreleased)
 
-- First automated release to npm through trusted publishing: the archive
-  carries npm provenance, and the new dist-tag job moves `latest` to it.
+- Prepare the first automated npm release through trusted publishing.
+  The published beta is still 0.1.0-beta.8. Verify provenance and registry
+  tags after publication before announcing the next version.
 - The release workflow now owns the npm dist-tags. A separately approved
   `npm-sync-dist-tags` job runs after registry verification, through the trusted
   publisher's new "Allow npm dist-tag" permission and the same audited
@@ -16,7 +17,7 @@
   GitHub and npm beta releases are switched on.
 - Advertise the published beta.8 archive in the distribution manifest, README and
   getting-started guide, which now runs the host-data example from the installed
-  archive; source development continues as 0.1.0-beta.9-dev.0.
+  archive; source development continues toward 0.1.0-beta.9.
 - Install from npm: `@ponchia/visual-models` is on the registry under `beta`.
   0.1.0-beta.7 and 0.1.0-beta.8 were published from their GitHub release archives
   (same bytes, no provenance). The README and first-model guide use npm; the

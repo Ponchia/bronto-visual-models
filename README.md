@@ -13,7 +13,7 @@ system-context, container and component diagrams, scoped drill-down, typed notat
 and guarded detail/layout edits.
 [Implemented C4 features and limits](docs/c4.md) · [Automatic layout previews](docs/c4-layout.md).
 
-**[Try the demo](https://ponchia.github.io/bronto-visual-models/)** ·
+**[Try the demo](https://docs.zeno.observer/bronto-visual-models/)** ·
 [Documentation](docs/README.md) ·
 [Beta packages](https://github.com/Ponchia/bronto-visual-models/releases)
 

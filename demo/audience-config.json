@@ -1,7 +1,7 @@
 {
   "enabled": true,
   "site": "bronto-visual-models",
-  "origins": ["https://ponchia.github.io"],
+  "origins": ["https://docs.zeno.observer"],
   "paths": ["/bronto-visual-models/"],
   "referrers": [
     "bing.com",

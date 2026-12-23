@@ -5,7 +5,7 @@ import { privacyNotice } from "../../demo/privacy-notice.mjs";
 
 const html = readFileSync(new URL("../../demo/index.html", import.meta.url), "utf8");
 const sitemap = readFileSync(new URL("../../demo/public/sitemap.xml", import.meta.url), "utf8");
-const canonical = "https://ponchia.github.io/bronto-visual-models/";
+const canonical = "https://docs.zeno.observer/bronto-visual-models/";
 
 test("GitHub Pages demo has one canonical, social sharing identity, and matching sitemap", () => {
   const matches = [...html.matchAll(/rel="canonical" href="([^"]+)"/g)].map((m) => m[1]);
@@ -14,7 +14,7 @@ test("GitHub Pages demo has one canonical, social sharing identity, and matching
   assert.match(html, /<html lang="en">/);
   assert.match(
     html,
-    /<meta property="og:url" content="https:\/\/ponchia.github.io\/bronto-visual-models\/"/,
+    /<meta property="og:url" content="https:\/\/docs.zeno.observer\/bronto-visual-models\/"/,
   );
   assert.match(html, /<meta name="robots" content="index, follow"/);
   assert.match(

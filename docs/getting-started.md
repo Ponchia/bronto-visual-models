@@ -25,7 +25,7 @@ This is reproducible automated onboarding evidence, not an outside-user trial.
 
 ## From the first model to an application
 
-The [interactive demo](https://ponchia.github.io/bronto-visual-models/) shows
+The [interactive demo](https://docs.zeno.observer/bronto-visual-models/) shows
 one graph as a diagram, network and matrix. The core owns identified content and
 operations; these are views of the same graph rather than separate documents.
 Use [standalone views](standalone-views.md) for React integration, and read

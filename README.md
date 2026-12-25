@@ -34,7 +34,7 @@ family and is extracted from Spatial's production implementation.
 ## Install the beta
 
 Betas are on npm as [`@ponchia/visual-models`](https://www.npmjs.com/package/@ponchia/visual-models)
-under the `beta` dist-tag:
+and `beta` always names the newest one:
 
 ```sh
 npm install @ponchia/visual-models@beta

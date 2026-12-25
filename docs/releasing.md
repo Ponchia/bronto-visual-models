@@ -3,7 +3,7 @@
 ## GitHub archive beta
 
 Each beta is a GitHub Release containing the installable npm archive, and the
-same bytes on npm under the `beta` dist-tag (see [npm registry](#npm-registry)).
+same bytes on npm as `latest` (see [npm registry](#npm-registry)).
 Publishing a repository and publishing an npm registry version are separate
 actions. Users need no npm login or token for either. The committed package lock records the archive's integrity.
 
@@ -131,14 +131,13 @@ and then npm, each after its environment approval.
 ## npm registry
 
 Since 30 October 2026, CI publishes each automated beta archive to npm as
-`@ponchia/visual-models` under the `beta` dist-tag. Since 6 November 2026 a
-separate job then owns the dist-tags, including `latest` (see
-[dist-tags](#dist-tags)).
+`@ponchia/visual-models`, since 25 December 2026 directly as `latest`. A
+separate job then moves the other tags (see [dist-tags](#dist-tags)).
 
 - `npm-publish` runs only after `release-archive` has published and verified the
   GitHub prerelease, under the same opt-in gate. It receives the same
   `npm-package` artifact, checks its SHA-256, package identity and that the
-  version is new, and publishes it with npm OIDC trusted publishing and provenance.
+  version is new and may become `latest`, and publishes it with npm OIDC trusted publishing and provenance.
   It never checks out package source, installs dependencies or runs scripts.
 - The publisher is the source-locked npm that Bronto UI, Annotations and Layout
   use: the unchanged npm 11.21.1 source pinned in `tooling/publisher/source.json`,
@@ -152,8 +151,9 @@ separate job then owns the dist-tags, including `latest` (see
   runner's npm never publishes. `npm run publisher:readiness` runs the same
   preparation locally and packs this package with it.
 - `npm-verify-registry` has no publishing authority. It compares the registry's
-  integrity and downloaded bytes with the archive and checks the `beta` tag and
-  provenance attestation. Rerun only that job after propagation delays; never
+  integrity and downloaded bytes with the archive and checks the `latest` tag and
+  provenance attestation. It waits up to 20 minutes, because npm scans a new
+  version before serving it. Rerun only that job after propagation delays; never
   publish a version twice.
 
 Because these jobs follow `release-archive`, they run only while
@@ -186,6 +186,14 @@ on 6 November 2026.
 
 ### Dist-tags
 
+The release publishes a beta directly as `latest`, because npm appears to take a
+package's README and description only from a publish that sets `latest` itself. npm
+does not document this. Riscontro's betas had no README on npm while they were
+published under `beta`, and 0.2.0-beta.8, published as `latest`, had one. The
+maintainer decided this on 25 December 2026. The price: people can install a version while
+`npm-verify-registry` still checks it. `npm-publish` refuses a beta once a stable
+version exists, and any version that is not newer than all published ones.
+
 The maintainer decided on 6 November 2026 that the release workflow owns the
 dist-tags, so nobody moves them by hand. After `npm-verify-registry`, the
 separately approved `npm-sync-dist-tags` job runs `scripts/sync-dist-tags.mjs`
@@ -196,8 +204,9 @@ with the same audited publisher, authenticated by the trusted publisher's
   `npm install @ponchia/visual-models` receives it.
 - `latest` never moves backwards, and never to a prerelease once a stable
   version exists.
-- A prerelease channel tag (`next`, `beta`, `rc`, `alpha`, `canary`) that points
-  below `latest` is removed. Other tags are never touched.
+- `beta` follows `latest` while that is a beta. Any other prerelease channel tag
+  (`next`, `rc`, `alpha`, `canary`) below `latest` is removed. Other tags are
+  never touched.
 
 The job refuses a registry read that does not yet include the released version
 and confirms the resulting tags before it succeeds. It never publishes. Rerun it
@@ -232,7 +241,7 @@ NPM_CLI="$PUBLISHER/npm/source/bin/npm-cli.js"
 export npm_config_userconfig="$PUBLISHER/npmrc"
 node "$NPM_CLI" login --auth-type=web --registry=https://registry.npmjs.org
 node "$NPM_CLI" whoami --registry=https://registry.npmjs.org
-node "$NPM_CLI" publish "$TARBALL" --ignore-scripts --access public --tag beta \
+node "$NPM_CLI" publish "$TARBALL" --ignore-scripts --access public --tag latest \
   --provenance=false --registry=https://registry.npmjs.org
 node "$NPM_CLI" logout --registry=https://registry.npmjs.org
 rm -rf "$PUBLISHER"

@@ -2,6 +2,8 @@
 
 ## 0.1.0-beta.9 (unreleased)
 
+- Publish each beta directly as the npm version `latest`, so that npm shows its
+  README. `@beta` keeps following the newest beta.
 - Prepare the first automated npm release through trusted publishing.
   The published beta is still 0.1.0-beta.8. Verify provenance and registry
   tags after publication before announcing the next version.

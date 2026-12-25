@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 const ci = readFileSync(new URL("../../.github/workflows/ci.yml", import.meta.url), "utf8");
 const docs = readFileSync(new URL("../../docs/releasing.md", import.meta.url), "utf8");
@@ -53,8 +57,8 @@ test("only the audited source-locked publisher reaches OIDC, never the runner np
   assert.match(publish, /permissions:\n\s+contents: read\n\s+id-token: write\n/);
   assert.deepEqual(
     sparse(publish),
-    [publisherFiles],
-    "The OIDC job checks out publisher tooling only",
+    [[...publisherFiles, "/scripts/sync-dist-tags.mjs"]],
+    "The OIDC job checks out publisher tooling and the tag policy only",
   );
   assert.equal(publish.match(/actions\/checkout@/g)?.length, 1);
   assert.match(publish, /source-publisher\.mjs compatibility/);
@@ -69,10 +73,10 @@ test("only the audited source-locked publisher reaches OIDC, never the runner np
   );
   assert.match(
     publish,
-    /node "\$RUNNER_TEMP\/vm-publisher\/publisher-cli\.cjs" publish "\.\/\$ARCHIVE" --ignore-scripts --provenance --access public --tag beta/,
+    /node "\$RUNNER_TEMP\/vm-publisher\/publisher-cli\.cjs" publish "\.\/\$ARCHIVE" --ignore-scripts --provenance --access public --tag latest/,
   );
   assert.doesNotMatch(publish, /^\s*npm (?:publish|ci|install)\b|node scripts\//m);
-  assert.doesNotMatch(ci, /NODE_AUTH_TOKEN|NPM_TOKEN|--tag latest/);
+  assert.doesNotMatch(ci, /NODE_AUTH_TOKEN|NPM_TOKEN|--tag beta/);
   assert.equal(pkg.scripts["publisher:readiness"], "node scripts/source-publisher.mjs readiness");
 });
 
@@ -88,14 +92,94 @@ test("npm receives exactly the archive the release verified, then a read-only ch
   assert.match(verify, /permissions:\n\s+contents: read\n/);
   assert.doesNotMatch(verify, /id-token:|environment:|npm-cli\.js|npm publish/);
   assert.match(verify, /dist\?\.integrity !== integrity/);
-  assert.match(verify, /\["dist-tags"\]\?\.beta !== version/);
+  assert.match(verify, /\["dist-tags"\]\?\.latest !== version/);
   assert.match(verify, /dist\?\.attestations\?\.provenance/);
+});
+
+test("the publish job refuses a beta that must not become latest", (t) => {
+  const guard = publish.match(/ +VERSIONS="[\s\S]*?\n +'\n/)?.[0];
+  assert.ok(guard);
+  const directory = mkdtempSync(join(tmpdir(), "visual-models-latest-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  // The job runs inside candidate/, beside the checked-out publisher/.
+  mkdirSync(join(directory, "candidate"));
+  symlinkSync(fileURLToPath(new URL("../..", import.meta.url)), join(directory, "publisher"));
+  const run = (versions) => {
+    writeFileSync(join(directory, "npm-versions.json"), JSON.stringify(versions));
+    return spawnSync("bash", ["-c", `set -euo pipefail\n${guard}`], {
+      cwd: join(directory, "candidate"),
+      env: { PATH: process.env.PATH, RUNNER_TEMP: directory, version: "0.1.0-beta.9" },
+      encoding: "utf8",
+    });
+  };
+  for (const versions of ["0.1.0-beta.8", ["0.0.0-stage", "0.1.0-beta.8"]]) {
+    const allowed = run(versions);
+    assert.equal(allowed.status, 0, allowed.stderr);
+  }
+  assert.match(run(["0.0.9", "0.1.0-beta.8"]).stderr, /stable version exists/);
+  assert.match(run(["0.1.0-beta.10"]).stderr, /already published/);
+});
+
+test("the registry check waits for a scanned version and its archive, not for real faults", (t) => {
+  const reads = verify.match(/ +deadline=\$\(\(SECONDS[\s\S]*?\n {10}done\n/)?.[0];
+  assert.ok(reads);
+  const directory = mkdtempSync(join(tmpdir(), "visual-models-registry-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  mkdirSync(join(directory, "registry"));
+  const run = (failure) =>
+    spawnSync(
+      "bash",
+      [
+        "-c",
+        `set -euo pipefail
+        exec 3>&1
+        attempt=0
+        sleep() { attempt=$((attempt + 1)); }
+        npm() {
+          echo "$1" >&3
+          case "$1:$attempt" in
+            view:0) echo "npm error code E404" >&2; return 1 ;;
+            view:*) echo "{}" ;;
+            pack:1) echo "npm error code $FAILURE" >&2; return 1 ;;
+            pack:2) return 0 ;;
+          esac
+        }
+        ${reads}`,
+      ],
+      {
+        env: {
+          PATH: process.env.PATH,
+          RUNNER_TEMP: directory,
+          VERSION: "0.1.0-beta.9",
+          FAILURE: failure,
+        },
+        encoding: "utf8",
+        timeout: 5000,
+      },
+    );
+  for (const failure of ["E404", "ETARGET"]) {
+    const delayed = run(failure);
+    assert.equal(delayed.status, 0, delayed.stderr);
+    assert.deepEqual(delayed.stdout.match(/^(view|pack)$/gm), [
+      "view",
+      "view",
+      "pack",
+      "view",
+      "pack",
+    ]);
+  }
+  const broken = run("EINTEGRITY");
+  assert.equal(broken.status, 1);
+  assert.match(broken.stderr, /EINTEGRITY/);
 });
 
 test("the bootstrap and trusted publisher are documented with the source-locked npm", () => {
   assert.match(docs, /## npm registry/);
   assert.match(docs, /node scripts\/source-publisher\.mjs prepare/);
-  assert.match(docs, /"\$NPM_CLI" publish "\$TARBALL" --ignore-scripts --access public --tag beta/);
+  assert.match(
+    docs,
+    /"\$NPM_CLI" publish "\$TARBALL" --ignore-scripts --access public --tag latest/,
+  );
   assert.match(docs, /--provenance=false/);
   assert.match(docs, /\|\s*Workflow\s*\|\s*`ci\.yml`\s*\|/);
   assert.match(docs, /\|\s*Environment\s*\|\s*`npm-publish`\s*\|/);

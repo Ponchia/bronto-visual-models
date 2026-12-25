@@ -13,7 +13,7 @@ extraction calls. They accept version, local pack and one local .tgz publish,
 with lifecycle scripts disabled. Installation, exec, workspaces and arbitrary
 tar APIs are unsupported.
 
-npm public releases admit only the existing beta tag.
+npm public releases admit only the `latest` tag, so that npm shows the README.
 
 Creation/extraction is bounded to 32 MiB compressed, 128 MiB expanded and 10,000
 entries. Whole-archive validation precedes extraction writes; only package-rooted

@@ -98,6 +98,20 @@ test("a channel tag below latest is removed and other tags are kept", () => {
   );
 });
 
+test("a beta published as latest takes the beta tag with it", () => {
+  assert.deepEqual(
+    planDistTags({
+      tags: { latest: "0.1.0-beta.9", beta: "0.1.0-beta.8", next: "0.1.0-alpha.1" },
+      versions: ["0.1.0-alpha.1", "0.1.0-beta.8", "0.1.0-beta.9"],
+      released: "0.1.0-beta.9",
+    }),
+    [
+      { action: "rm", tag: "next", version: "0.1.0-alpha.1" },
+      { action: "add", tag: "beta", version: "0.1.0-beta.9" },
+    ],
+  );
+});
+
 test("the CLI refuses packages outside @ponchia and invalid versions before any registry call", async () => {
   const { execFileSync } = await import("node:child_process");
   const script = new URL("../sync-dist-tags.mjs", import.meta.url);

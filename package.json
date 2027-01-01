@@ -147,7 +147,7 @@
     "@types/node": "24.19.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@xyflow/react": "12.12.1",
+    "@xyflow/react": "13.1.0",
     "d3-sankey": "0.12.3",
     "elkjs": "0.12.2",
     "markdownlint": "0.42.2",
